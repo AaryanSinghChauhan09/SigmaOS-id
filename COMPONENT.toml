@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-id"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "id(1)-compatible user/group identity tool"
+upstream = []
+
+[contract]
+provides = ["id"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "id integration tests green"
+next_milestone = "Maintained"
