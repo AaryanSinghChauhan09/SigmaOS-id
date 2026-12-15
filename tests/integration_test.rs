@@ -135,7 +135,14 @@ fn shim_dir(bin: &std::path::Path, tag: &str) -> PathBuf {
 fn run_both(args: &[&str]) -> (std::process::Output, std::process::Output) {
     let exe = env!("CARGO_BIN_EXE_id");
     let ours_dir = shim_dir(std::path::Path::new(exe), "ours");
-    let gnu_dir = shim_dir(std::path::Path::new("/usr/bin/id"), "gnu");
+    // Prefer the pinned GNU coreutils 9.4 provider installed by CI; fall
+    // back to the host binary for local runs.
+    let gnu_bin = ["/opt/gnu94/usr/bin/id", "/usr/bin/id"]
+        .iter()
+        .find(|p| std::path::Path::new(p).exists())
+        .map(|s| s.to_string())
+        .unwrap_or_else(|| "id".to_string());
+    let gnu_dir = shim_dir(std::path::Path::new(&gnu_bin), "gnu");
     // Invoking bare "id" via PATH makes argv[0] == "id" for both —
     // GNU diagnostics print argv[0] verbatim.
     let gnu = Command::new("id")
