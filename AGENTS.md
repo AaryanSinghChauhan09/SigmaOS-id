@@ -24,3 +24,10 @@ cargo fmt --check
 ## Component notes
 
 - id(1)-compatible user/group identity tool
+- Faithful port of GNU coreutils `id.c` + `userspec.c` + `group-list.c` +
+  `mgetgroups.c`: NSS lookups via libc (getpwnam/getpwuid/getgrgid/getgrnam/
+  getgrouplist/getgroups), `-z` NUL delimiters, multi-USER operands,
+  SELinux `-Z` gating. `src/lib.rs` uses `unsafe` libc FFI for NSS — same
+  precedent as SigmaOS-groups (the `#![forbid(unsafe_code)]` rule applies to
+  `src/main.rs`, which stays forbid-clean).
+- Fidelity target: byte-identical observable behaviour vs GNU id 9.4.
