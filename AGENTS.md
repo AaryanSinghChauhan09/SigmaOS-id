@@ -31,3 +31,7 @@ cargo fmt --check
   precedent as SigmaOS-groups (the `#![forbid(unsafe_code)]` rule applies to
   `src/main.rs`, which stays forbid-clean).
 - Fidelity target: byte-identical observable behaviour vs GNU id 9.4.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-id-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
