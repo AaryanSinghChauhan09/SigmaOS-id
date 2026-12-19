@@ -1,6 +1,6 @@
 ---
 name: sigmaos-id-maintenance
-description: Maintain SigmaOS-id (system): id(1)-compatible user/group identity tool
+description: "Maintain SigmaOS-id (system): id(1)-compatible user/group identity tool"
 ---
 
 # SigmaOS-id Maintenance & Parity Skill
