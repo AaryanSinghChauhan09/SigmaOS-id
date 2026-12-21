@@ -30,13 +30,22 @@ Without any OPTION, print some useful set of identified information.
 GNU coreutils online help: <https://www.gnu.org/software/coreutils/>
 ```
 
-## Next milestone
-
-Maintained
-
 ## Test evidence
 
 id integration tests green
+
+## Quick start
+
+```sh
+cargo build --release
+cargo run --release -- --help
+# or install: cargo install --path .
+```
+
+## What's next
+
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## Build & Test
 
