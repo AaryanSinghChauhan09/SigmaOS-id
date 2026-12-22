@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  id
+- Provides:  `id`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
