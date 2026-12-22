@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS id — print user and group identity"
+description = "id(1)-compatible user/group identity tool"
 license = "GPL-3.0-or-later"
 publish = false
 
